@@ -1,0 +1,56 @@
+<div class="detail-page" *ngIf="course">
+  <div class="detail-hero" [style.background]="'linear-gradient(135deg, ' + getGradient(course) + ')'">
+    <div class="hero-content">
+      <a routerLink="/courses" class="back-link">← Back to Courses</a>
+      <div class="hero-tags">
+        <span class="tag category">{{ course.category }}</span>
+        <span class="tag level">{{ course.level }}</span>
+      </div>
+      <h1>{{ course.title }}</h1>
+      <div class="hero-meta">
+        <span>👨‍🏫 {{ course.teacherName }}</span>
+        <span>⏱ {{ course.duration }}</span>
+        <span>📅 {{ course.createdAt | date:'mediumDate' }}</span>
+      </div>
+      <div class="hero-price">
+        <span *ngIf="course.price > 0" class="price">{{ course.price }} DT</span>
+        <span *ngIf="course.price === 0" class="price free">Free</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="detail-main">
+      <h2>About This Course</h2>
+      <p>{{ course.description }}</p>
+
+      <div class="detail-actions">
+        <ng-container *ngIf="user?.role === 'student'">
+          <button *ngIf="!isEnrolled" class="btn-enroll" (click)="enroll()">📝 Enroll Now</button>
+          <button *ngIf="isEnrolled" class="btn-enrolled" (click)="unenroll()">✅ Enrolled</button>
+        </ng-container>
+        <ng-container *ngIf="user?.id === course.teacherId">
+          <a [routerLink]="['/courses', course.id, 'edit']" class="btn-edit">✏️ Edit Course</a>
+          <button class="btn-delete" (click)="deleteCourse()">🗑️ Delete</button>
+        </ng-container>
+      </div>
+    </div>
+
+    <div class="detail-sidebar">
+      <div class="sidebar-card">
+        <h3>Course Info</h3>
+        <div class="info-row"><span>Category</span><span>{{ course.category }}</span></div>
+        <div class="info-row"><span>Level</span><span>{{ course.level }}</span></div>
+        <div class="info-row"><span>Duration</span><span>{{ course.duration }}</span></div>
+        <div class="info-row"><span>Teacher</span><span>{{ course.teacherName }}</span></div>
+        <div class="info-row"><span>Created</span><span>{{ course.createdAt | date:'mediumDate' }}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="empty-state" *ngIf="!course">
+  <div class="empty-icon">🔍</div>
+  <h3>Course not found</h3>
+  <a routerLink="/courses" class="btn-explore">Browse Courses</a>
+</div>

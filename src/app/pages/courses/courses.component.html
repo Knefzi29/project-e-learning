@@ -1,0 +1,64 @@
+<div class="courses-page">
+  <div class="page-header">
+    <div>
+      <h1>Explore Courses</h1>
+      <p>Discover courses that match your interests</p>
+    </div>
+    <a *ngIf="user?.role === 'teacher'" routerLink="/courses/new" class="btn-create">
+      <i class="fas fa-plus"></i> Create Course
+    </a>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" [(ngModel)]="searchTerm" (input)="filter()" placeholder="Search courses..." />
+    </div>
+
+    <select [(ngModel)]="selectedCategory" (change)="filter()">
+      <option value="">All Categories</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedLevel" (change)="filter()">
+      <option value="">All Levels</option>
+      <option value="beginner">Beginner</option>
+      <option value="intermediate">Intermediate</option>
+      <option value="advanced">Advanced</option>
+    </select>
+
+    <button class="btn-clear" (click)="clearFilters()">✕ Clear</button>
+  </div>
+
+  <div class="empty-state" *ngIf="filteredCourses.length === 0">
+    <div class="empty-icon">📭</div>
+    <h3>No courses found</h3>
+    <p>Try adjusting your search or filters</p>
+  </div>
+
+  <div class="course-grid" *ngIf="filteredCourses.length > 0">
+    <div class="course-card" *ngFor="let course of filteredCourses">
+      <div class="card-image" [style.background]="'linear-gradient(135deg, ' + getGradient(course) + ')'">
+        <span class="card-category">{{ course.category }}</span>
+        <span class="card-level">{{ course.level }}</span>
+      </div>
+      <div class="card-body">
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description | slice:0:80 }}...</p>
+        <div class="card-meta">
+          <span>👨‍🏫 {{ course.teacherName }}</span>
+          <span>⏱ {{ course.duration }}</span>
+        </div>
+        <div class="card-footer">
+          <span class="card-price" *ngIf="course.price > 0">{{ course.price }} DT</span>
+          <span class="card-price free" *ngIf="course.price === 0">Free</span>
+          <a [routerLink]="['/courses', course.id]" class="card-btn">View Details</a>
+        </div>
+        <button *ngIf="user?.role === 'student'" class="enroll-btn" [class.enrolled]="enrolledIds.has(course.id)" (click)="toggleEnroll(course)">
+          <span *ngIf="!enrolledIds.has(course.id)"><i class="fas fa-plus-circle"></i> Enroll</span>
+          <span *ngIf="enrolledIds.has(course.id)"><i class="fas fa-check-circle"></i> Enrolled</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-brand">
+      <span class="brand-icon">📚</span>
+      <span class="brand-text">E-Learning</span>
+    </a>
+
+    <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="navbar-links" [class.active]="isMenuOpen">
+      <a routerLink="/dashboard" class="nav-link" (click)="isMenuOpen=false">
+        <i class="fas fa-home"></i> Dashboard
+      </a>
+      <a routerLink="/courses" class="nav-link" (click)="isMenuOpen=false">
+        <i class="fas fa-book"></i> Courses
+      </a>
+      <a routerLink="/my-courses" class="nav-link" (click)="isMenuOpen=false" *ngIf="user?.role === 'student'">
+        <i class="fas fa-graduation-cap"></i> My Courses
+      </a>
+      <a routerLink="/courses/new" class="nav-link" (click)="isMenuOpen=false" *ngIf="user?.role === 'teacher'">
+        <i class="fas fa-plus-circle"></i> New Course
+      </a>
+    </div>
+
+    <div class="navbar-actions">
+      <ng-container *ngIf="user; else loginBtn">
+        <div class="user-info">
+          <div class="avatar" [style.background]="'var(--primary)'">
+            {{ user.name.charAt(0).toUpperCase() }}
+          </div>
+          <div class="user-details">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-role">{{ user.role }}</span>
+          </div>
+        </div>
+        <button class="btn-logout" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </ng-container>
+      <ng-template #loginBtn>
+        <a routerLink="/login" class="btn-login">Login</a>
+      </ng-template>
+    </div>
+  </div>
+</nav>

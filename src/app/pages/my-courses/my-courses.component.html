@@ -1,0 +1,33 @@
+<div class="my-courses-page">
+  <div class="page-header">
+    <h1>My Courses</h1>
+    <p>Courses you are enrolled in</p>
+  </div>
+
+  <div class="empty-state" *ngIf="enrollments.length === 0">
+    <div class="empty-icon">🎯</div>
+    <h3>No enrolled courses</h3>
+    <p>Browse available courses and enroll to start learning</p>
+    <a routerLink="/courses" class="btn-explore">Browse Courses</a>
+  </div>
+
+  <div class="enrollment-list" *ngIf="enrollments.length > 0">
+    <div class="enrollment-card" *ngFor="let enrollment of enrollments">
+      <div class="enroll-image" [style.background]="'linear-gradient(135deg, #6366f1, #7c3aed)'">
+        <span>📖</span>
+      </div>
+      <div class="enroll-body">
+        <h3>{{ enrollment.courseTitle }}</h3>
+        <p>Enrolled on {{ enrollment.enrolledAt | date:'mediumDate' }}</p>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width]="enrollment.progress + '%'"></div>
+        </div>
+        <span class="progress-text">{{ enrollment.progress }}% complete</span>
+      </div>
+      <div class="enroll-actions">
+        <a [routerLink]="['/courses', enrollment.courseId]" class="btn-view">View</a>
+        <button class="btn-unenroll" (click)="unenroll(enrollment.id)">Unenroll</button>
+      </div>
+    </div>
+  </div>
+</div>

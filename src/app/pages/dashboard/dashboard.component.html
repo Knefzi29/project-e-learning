@@ -1,0 +1,74 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome back, {{ user?.name }} 👋</h1>
+      <p>{{ user?.role === 'teacher' ? 'Manage your courses and students' : 'Continue your learning journey' }}</p>
+    </div>
+    <a routerLink="/courses" class="btn-explore">Explore Courses →</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card" *ngIf="user?.role === 'student'">
+      <div class="stat-icon" style="background: #dbeafe; color: #2563eb;">📚</div>
+      <div class="stat-info">
+        <span class="stat-number">{{ totalCourses }}</span>
+        <span class="stat-label">Available Courses</span>
+      </div>
+    </div>
+    <div class="stat-card" *ngIf="user?.role === 'student'">
+      <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">✅</div>
+      <div class="stat-info">
+        <span class="stat-number">{{ enrolledCourses }}</span>
+        <span class="stat-label">Enrolled Courses</span>
+      </div>
+    </div>
+    <div class="stat-card" *ngIf="user?.role === 'teacher'">
+      <div class="stat-icon" style="background: #fef3c7; color: #d97706;">📖</div>
+      <div class="stat-info">
+        <span class="stat-number">{{ teachingCourses }}</span>
+        <span class="stat-label">My Courses</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background: #ede9fe; color: #7c3aed;">⭐</div>
+      <div class="stat-info">
+        <span class="stat-number">{{ totalCourses }}</span>
+        <span class="stat-label">Total Platform Courses</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>{{ user?.role === 'teacher' ? 'My Courses' : 'My Enrolled Courses' }}</h2>
+      <a routerLink="/courses" class="see-all">See All →</a>
+    </div>
+
+    <div class="empty-state" *ngIf="recentCourses.length === 0">
+      <div class="empty-icon">📭</div>
+      <h3>No courses yet</h3>
+      <p *ngIf="user?.role === 'teacher'">Start by creating your first course!</p>
+      <p *ngIf="user?.role === 'student'">Browse courses and enroll to get started.</p>
+      <a *ngIf="user?.role === 'teacher'" routerLink="/courses/new" class="btn-explore">Create Course</a>
+    </div>
+
+    <div class="course-grid" *ngIf="recentCourses.length > 0">
+      <div class="course-card" *ngFor="let course of recentCourses">
+        <div class="card-image" [style.background]="'linear-gradient(135deg, ' + getGradient(course) + ')'">
+          <span class="card-category">{{ course.category }}</span>
+          <span class="card-level">{{ course.level }}</span>
+        </div>
+        <div class="card-body">
+          <h3>{{ course.title }}</h3>
+          <p>{{ course.description | slice:0:60 }}...</p>
+          <div class="card-footer">
+            <span class="card-teacher">👨‍🏫 {{ course.teacherName }}</span>
+            <span class="card-price" *ngIf="course.price > 0">{{ course.price }} DT</span>
+            <span class="card-price free" *ngIf="course.price === 0">Free</span>
+          </div>
+          <a [routerLink]="['/courses', course.id]" class="card-btn">View Course</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
